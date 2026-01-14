@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>폰트 변환기</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #0f0f12;
+    color: #ffffff;
+    font-family: system-ui, -apple-system;
+  }
+
+  .wrap {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  textarea {
+    width: 100%;
+    height: 100px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    resize: none;
+  }
+
+  .box {
+    margin-top: 15px;
+    background: #1c1c22;
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .result {
+    font-size: 18px;
+    word-break: break-all;
+    margin-bottom: 10px;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #4f7cff;
+    color: white;
+    font-size: 15px;
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <h1>폰트 변환기</h1>
+
+  <textarea id="input" placeholder="텍스트 입력"></textarea>
+
+  <div class="box">
+    <div class="result" id="bold"></div>
+    <button onclick="copyText('bold')">굵게 복사</button>
+  </div>
+
+  <div class="box">
+    <div class="result" id="mono"></div>
+    <button onclick="copyText('mono')">모노 복사</button>
+  </div>
+</div>
+
+<script>
+function convert(text, type) {
+  let out = "";
+
+  for (let ch of text) {
+    let c = ch.charCodeAt(0);
+
+    if (type === "bold") {
+      if (c >= 65 && c <= 90)
+        out += String.fromCodePoint(0x1D5D4 + (c - 65));
+      else if (c >= 97 && c <= 122)
+        out += String.fromCodePoint(0x1D5EE + (c - 97));
+      else if (c >= 48 && c <= 57)
+        out += String.fromCodePoint(0x1D7EC + (c - 48));
+      else
+        out += ch;
+    }
+
+    if (type === "mono") {
+      if (c >= 65 && c <= 90)
+        out += String.fromCodePoint(0x1D670 + (c - 65));
+      else if (c >= 97 && c <= 122)
+        out += String.fromCodePoint(0x1D68A + (c - 97));
+      else if (c >= 48 && c <= 57)
+        out += String.fromCodePoint(0x1D7F6 + (c - 48));
+      else
+        out += ch;
+    }
+  }
+
+  return out;
+}
+
+const input = document.getElementById("input");
+const bold = document.getElementById("bold");
+const mono = document.getElementById("mono");
+
+input.addEventListener("input", () => {
+  const text = input.value;
+  bold.textContent = convert(text, "bold");
+  mono.textContent = convert(text, "mono");
+});
+
+function copyText(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("복사됨!");
+  });
+}
+</script>
+</body>
+</html>
